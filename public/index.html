@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dev TODO Board</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Internal tool prototype</p>
+        <h1>Dev TODO Board</h1>
+        <p class="subhead">Fast, demo-friendly task tracking for a developer workflow. Add, complete, and remove items with lightweight local persistence on the server.</p>
+      </section>
+
+      <section class="panel composer-panel">
+        <form id="todo-form" class="todo-form">
+          <input id="todo-input" name="text" type="text" maxlength="140" placeholder="Ship sandbox-safe TODO prototype" autocomplete="off" required />
+          <button type="submit">Add task</button>
+        </form>
+        <div class="stats" id="stats"></div>
+      </section>
+
+      <section class="panel list-panel">
+        <div class="list-header">
+          <h2>Current tasks</h2>
+          <button id="refresh-button" class="ghost">Refresh</button>
+        </div>
+        <ul id="todo-list" class="todo-list"></ul>
+        <p id="empty-state" class="empty-state" hidden>No tasks yet. Add one to start the demo.</p>
+      </section>
+    </main>
+
+    <template id="todo-item-template">
+      <li class="todo-item">
+        <label class="todo-main">
+          <input type="checkbox" class="todo-toggle" />
+          <span class="todo-text"></span>
+        </label>
+        <button class="danger todo-delete" type="button">Delete</button>
+      </li>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
